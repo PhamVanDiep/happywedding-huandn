@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hành Trình Đón Dâu — Nghệ An 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C6A96C;
+    --gold-light: #E8D5A3;
+    --gold-dark: #9E7E3E;
+    --cream: #FFF9F0;
+    --burgundy: #6B1D2A;
+    --burgundy-soft: #8B3A4A;
+    --charcoal: #2A2A2A;
+    --warm-gray: #6B6560;
+    --blush: #F5E6E0;
+    --sage: #A8B5A0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    background: linear-gradient(170deg, var(--burgundy) 0%, #4A1520 50%, var(--charcoal) 100%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 600px 400px at 20% 30%, rgba(198,169,108,0.15), transparent),
+      radial-gradient(ellipse 500px 500px at 80% 70%, rgba(198,169,108,0.1), transparent);
+  }
+
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.5) 40px, rgba(255,255,255,0.5) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255,255,255,0.5) 40px, rgba(255,255,255,0.5) 41px);
+  }
+
+  .hero-ornament {
+    width: 120px;
+    height: 1px;
+    background: var(--gold);
+    position: relative;
+    margin: 24px auto;
+    opacity: 0;
+    animation: fadeSlideUp 1s 0.4s forwards;
+  }
+  .hero-ornament::before,
+  .hero-ornament::after {
+    content: '✦';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 10px;
+  }
+  .hero-ornament::before { left: -20px; }
+  .hero-ornament::after { right: -20px; }
+
+  .hero-subtitle {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 300;
+    font-size: 0.85rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeSlideUp 1s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    color: #fff;
+    position: relative;
+    z-index: 1;
+    line-height: 1.2;
+    opacity: 0;
+    animation: fadeSlideUp 1s 0.6s forwards;
+  }
+  .hero-title em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-date {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 300;
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.7);
+    margin-top: 12px;
+    letter-spacing: 3px;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeSlideUp 1s 0.8s forwards;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeSlideUp 1s 1.2s forwards;
+  }
+  .scroll-hint .arrow {
+    width: 1px;
+    height: 30px;
+    background: linear-gradient(to bottom, var(--gold-light), transparent);
+    animation: pulse 2s infinite;
+  }
+
+  /* Day Section */
+  .day-section {
+    padding: 80px 20px 60px;
+    position: relative;
+  }
+
+  .day-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .day-label {
+    display: inline-block;
+    font-weight: 500;
+    font-size: 0.7rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    background: linear-gradient(135deg, rgba(198,169,108,0.15), rgba(198,169,108,0.05));
+    border: 1px solid rgba(198,169,108,0.3);
+    padding: 8px 24px;
+    border-radius: 100px;
+  }
+
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--burgundy);
+    margin-top: 16px;
+  }
+
+  .day-date {
+    font-weight: 300;
+    font-size: 0.9rem;
+    color: var(--warm-gray);
+    margin-top: 6px;
+    letter-spacing: 1px;
+  }
+
+  /* Timeline */
+  .timeline {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    padding-left: 60px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--gold), var(--gold), transparent);
+  }
+
+  /* Timeline Item */
+  .tl-item {
+    position: relative;
+    margin-bottom: 48px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tl-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: -36px;
+    top: 22px;
+    width: 11px;
+    height: 11px;
+    transform: translateX(-50%) rotate(45deg);
+    background: var(--gold);
+    border: 2px solid var(--cream);
+    box-shadow: 0 0 0 3px rgba(198,169,108,0.3);
+    z-index: 2;
+  }
+  .tl-item.highlight .tl-dot {
+    background: var(--burgundy);
+    box-shadow: 0 0 0 3px rgba(107,29,42,0.25);
+    width: 13px;
+    height: 13px;
+  }
+
+  .tl-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow:
+      0 1px 3px rgba(0,0,0,0.04),
+      0 8px 30px rgba(0,0,0,0.04);
+    border: 1px solid rgba(198,169,108,0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .tl-card:hover {
+    box-shadow:
+      0 1px 3px rgba(0,0,0,0.04),
+      0 12px 40px rgba(0,0,0,0.08);
+    transform: translateX(4px);
+  }
+
+  .tl-item.highlight .tl-card {
+    background: linear-gradient(135deg, var(--burgundy), #7A2535);
+    color: #fff;
+    border-color: transparent;
+  }
+  .tl-item.highlight .tl-card:hover {
+    box-shadow:
+      0 1px 3px rgba(107,29,42,0.1),
+      0 12px 40px rgba(107,29,42,0.2);
+  }
+
+  .tl-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--gold);
+    border-radius: 4px 0 0 4px;
+  }
+  .tl-item.highlight .tl-card::before {
+    background: var(--gold-light);
+  }
+
+  .tl-time {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 6px;
+  }
+  .tl-item.highlight .tl-time {
+    color: var(--gold-light);
+  }
+
+  .tl-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--charcoal);
+  }
+  .tl-item.highlight .tl-title {
+    color: #fff;
+  }
+
+  .tl-desc {
+    font-size: 0.88rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--warm-gray);
+  }
+  .tl-item.highlight .tl-desc {
+    color: rgba(255,255,255,0.8);
+  }
+
+  .tl-icon {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    font-size: 1.6rem;
+    opacity: 0.15;
+  }
+  .tl-item.highlight .tl-icon {
+    opacity: 0.2;
+  }
+
+  /* Divider */
+  .day-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px 0;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .day-divider::before,
+  .day-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-light), transparent);
+  }
+  .day-divider span {
+    color: var(--gold);
+    font-size: 1.2rem;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 60px 20px 80px;
+    background: linear-gradient(to bottom, var(--cream), var(--blush));
+  }
+  .footer-msg {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: var(--burgundy);
+    font-style: italic;
+  }
+  .footer-sub {
+    font-weight: 300;
+    font-size: 0.85rem;
+    color: var(--warm-gray);
+    margin-top: 12px;
+    letter-spacing: 1px;
+  }
+
+  /* Note box */
+  .note-box {
+    max-width: 700px;
+    margin: 0 auto 40px;
+    background: linear-gradient(135deg, rgba(198,169,108,0.08), rgba(198,169,108,0.03));
+    border: 1px solid rgba(198,169,108,0.2);
+    border-radius: 12px;
+    padding: 20px 28px;
+    text-align: center;
+  }
+  .note-box p {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--warm-gray);
+    line-height: 1.7;
+  }
+  .note-box strong {
+    color: var(--burgundy-soft);
+  }
+
+  /* Animations */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    .timeline { padding-left: 44px; }
+    .timeline::before { left: 16px; }
+    .tl-dot { left: -28px; }
+    .tl-card { padding: 22px 20px; }
+    .tl-icon { display: none; }
+    .day-section { padding: 60px 16px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <p class="hero-subtitle">Hành Trình Đón Dâu</p>
+  <div class="hero-ornament"></div>
+  <h1 class="hero-title">Hà Nội → <em>Nghệ An</em></h1>
+  <p class="hero-date">28 — 29 . 03 . 2026</p>
+  <div class="scroll-hint">
+    <span>Cuộn xuống</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- Day 1 -->
+<section class="day-section">
+  <div class="day-header">
+    <span class="day-label">Ngày thứ nhất</span>
+    <h2 class="day-title">Khởi Hành & Giao Lưu</h2>
+    <p class="day-date">Thứ Bảy, 28 tháng 3 năm 2026</p>
+  </div>
+
+  <div class="note-box">
+    <p><strong>Lưu ý:</strong> Anh em chủ động thời gian vì xe cần phải ra khỏi nội thành đúng giờ quy định.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-icon">🚐</div>
+        <div class="tl-time">06:30</div>
+        <div class="tl-title">Xuất phát từ Hà Nội</div>
+        <div class="tl-desc">Tập trung tại 11 Cửa Bắc, đoàn xe di chuyển về Nghệ An.</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-icon">🍜</div>
+        <div class="tl-time">11:00</div>
+        <div class="tl-title">Nghỉ chân tại nhà bạn Hồ Trung Công</div>
+        <div class="tl-desc">Theo lời mời của Công, anh em dừng chân ăn uống và nghỉ ngơi trước khi tiếp tục hành trình.</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-icon">🛕</div>
+        <div class="tl-time">13:00 — 15:00</div>
+        <div class="tl-title">Thắp hương Đền Cờn</div>
+        <div class="tl-desc">Đoàn xe di chuyển ra Đền Cờn — thắp hương cầu may, vãn cảnh.</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-icon">🏨</div>
+        <div class="tl-time">~ 15:00</div>
+        <div class="tl-title">Nhận phòng khách sạn</div>
+        <div class="tl-desc">Check-in, tắm rửa và nghỉ ngơi để lấy sức cho buổi tối.</div>
+      </div>
+    </div>
+
+    <div class="tl-item highlight">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-icon">🎉</div>
+        <div class="tl-time">17:00 — 17:30</div>
+        <div class="tl-title">Giao lưu tại tư gia nhà trai</div>
+        <div class="tl-desc">Anh em di chuyển tới nhà trai, cùng giao lưu ăn cỗ và tham gia chương trình văn nghệ.</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-icon">🌙</div>
+        <div class="tl-time">Tối</div>
+        <div class="tl-title">Nghỉ ngơi</div>
+        <div class="tl-desc">Sau chương trình văn nghệ, anh em chủ động về khách sạn nghỉ sớm để chuẩn bị cho ngày đón dâu.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Divider -->
+<div class="day-divider"><span>✦</span></div>
+
+<!-- Day 2 -->
+<section class="day-section">
+  <div class="day-header">
+    <span class="day-label">Ngày thứ hai</span>
+    <h2 class="day-title">Đón Dâu & Hồi Hương</h2>
+    <p class="day-date">Chủ Nhật, 29 tháng 3 năm 2026</p>
+  </div>
+
+  <div class="note-box">
+    <p><strong>Lưu ý:</strong> Anh em đi đón dâu chủ động dậy sớm ăn sáng và đi cùng đoàn của gia đình.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-icon">💐</div>
+        <div class="tl-time">07:00</div>
+        <div class="tl-title">Xe đón dâu xuất phát</div>
+        <div class="tl-desc">Đoàn xe đón dâu bắt đầu di chuyển vào Cửa Lò.</div>
+      </div>
+    </div>
+
+    <div class="tl-item highlight">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-icon">💍</div>
+        <div class="tl-time">10:30</div>
+        <div class="tl-title">Đón dâu & Khai tiệc</div>
+        <div class="tl-desc">Xe đón dâu về tới nơi — chính thức khai tiệc mừng hạnh phúc đôi lứa.</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-icon">🏠</div>
+        <div class="tl-time">14:00</div>
+        <div class="tl-title">Hồi hương — Về Hà Nội</div>
+        <div class="tl-desc">Đoàn xe di chuyển về lại Hà Nội. Kết thúc hành trình đón dâu.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<section class="footer">
+  <p class="footer-msg">Chúc đôi uyên ương trăm năm hạnh phúc!</p>
+  <p class="footer-sub">✦ Hà Nội — Nghệ An — 2026 ✦</p>
+</section>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.tl-item').forEach(item => observer.observe(item));
+</script>
+</body>
+</html>
